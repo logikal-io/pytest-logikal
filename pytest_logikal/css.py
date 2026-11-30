@@ -54,7 +54,7 @@ class CSSPlugin(CachedBatchFileCheckPlugin):
         context = {'max_line_length': get_ini_option('max_line_length')}
         with render_template(PACKAGE_ROOT_PATH / 'css_config.yml', context) as config_path:
             command = [
-                'npx', '--no',
+                'npx', '--no', '--update-notifier=false',
                 'stylelint', *(str(path) for path in paths), '--formatter', 'json',
                 '--config', str(config_path),
             ]
